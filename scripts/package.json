@@ -1,0 +1,30 @@
+{
+  "name": "dogerun-scripts",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Deployment and maintenance scripts for the Doge Run SPL token and program configuration.",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "create-mint": "ts-node src/index.ts create-mint",
+    "initialize-config": "ts-node src/index.ts initialize-config",
+    "top-up-vault": "ts-node src/index.ts top-up-vault",
+    "query-config": "ts-node src/index.ts query-config",
+    "simulate-claim": "ts-node src/index.ts simulate-claim"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.29.0",
+    "@solana/spl-token": "^0.4.1",
+    "@solana/web3.js": "^1.93.0",
+    "bn.js": "^5.2.1",
+    "bs58": "^5.0.0",
+    "dotenv": "^16.3.1",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/bs58": "^4.0.4",
+    "@types/node": "^20.11.28",
+    "@types/yargs": "^17.0.24",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.3"
+  }
+}

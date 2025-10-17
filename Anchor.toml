@@ -1,0 +1,13 @@
+[provider]
+cluster = "devnet"
+wallet = "${ANCHOR_WALLET}"
+
+[registry]
+url = "https://anchor.projectserum.com"
+
+[scripts]
+create_mint = "npm --prefix scripts run create-mint"
+initialize_config = "npm --prefix scripts run initialize-config"
+top_up_vault = "npm --prefix scripts run top-up-vault"
+query_config = "npm --prefix scripts run query-config"
+simulate_claim = "npm --prefix scripts run simulate-claim"

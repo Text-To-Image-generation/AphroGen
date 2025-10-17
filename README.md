@@ -83,6 +83,51 @@ Because the API is still in development and will be, small errors in endpoints a
 
 At the moment, this API is not open-source since I still have a lot of stuff to add, correct, and improve. I'm willing to preserve it as a Free To Use API, but not as an open-source project. Although, I may change my mind in the near future.
 
+## Doge Run Deployment Scripts
+
+A TypeScript-based Anchor client is available in the `/scripts` workspace to help deploy and operate the Doge Run SPL token and on-chain configuration.
+
+### Prerequisites
+
+1. Copy the sample environment file and fill in the required values:
+   ```bash
+   cp .env.example .env
+   ```
+2. Place the Doge Run program IDL at `scripts/idl/doge_run.json` (or set `DOGERUN_IDL_PATH`).
+3. Install dependencies for the scripting workspace:
+   ```bash
+   npm install --prefix scripts
+   ```
+
+> **Environment variables**: `ANCHOR_PROVIDER_URL`, `ANCHOR_WALLET`, `DOGERUN_PROGRAM_ID`, `DOGERUN_TREASURY`, `DOGERUN_MINT`, and `DOGERUN_VAULT_OWNER` must be configured before running the scripts.
+
+### Running the scripts
+
+All commands can be executed either with npm or via the `anchor run` helpers defined in `Anchor.toml`.
+
+```bash
+# npm
+npm --prefix scripts run create-mint -- --vault-owner <VAULT_PDA>
+
+# anchor run
+anchor run create_mint -- --vault-owner <VAULT_PDA>
+```
+
+| Command | Purpose | Notes |
+| ------- | ------- | ----- |
+| `create-mint` | Creates the DRUN mint, optionally generates the mint keypair, and mints the total supply into the vault or an intermediary owner. | Use `--mint-keypair` to save the mint signer locally and `--intermediary-owner` if the program vault cannot hold the initial supply directly. |
+| `initialize-config` | Calls `initialize_config`, ensures the vault token account exists, and wires treasury, fees, rewards, and cooldowns. | Accepts JSON overrides via `--args`/`--accounts` for custom IDL layouts. |
+| `top-up-vault` | Transfers DRUN from the deployer (or another owner) into the vault ATA. | Validates balances before submitting the transfer. |
+| `query-config` | Fetches and prints the on-chain configuration account. | Supports JSON or table output and PDA derivation via `--config-seed`. |
+| `simulate-claim` | Builds and simulates the `claim` instruction for verification without sending a transaction. | Provide additional accounts or arguments through `--accounts` / `--args` if the IDL expects more fields. |
+
+### Localnet vs mainnet deployment
+
+- **Localnet**: start a validator (`solana-test-validator`), set `ANCHOR_PROVIDER_URL=http://127.0.0.1:8899`, and use disposable keypairs.
+- **Devnet/Mainnet**: update `ANCHOR_PROVIDER_URL` to the target cluster RPC URL and supply the production wallet/treasury addresses. Review each command’s options before broadcasting transactions.
+
+Refer to the inline command help (`--help`) for the full list of flags and defaults.
+
 ## Contact
 
 > **Developed And Maintained By [Cookey](https://github.com/NotCookey)**

@@ -1,5 +1,5 @@
 import type { CommandModule } from "yargs";
-import { Connection, PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@solana/web3.js";
 import {
   createMint,
   getMint,
@@ -171,6 +171,18 @@ const command: CommandModule<{}, CreateMintArgs> = {
 
     const mintedSupply = mintState.supply;
     const remainingToMint = totalSupplyBaseUnits - mintedSupply;
+
+    if (remainingToMint > 0n) {
+      const mintAuthorityOnChain = mintState.mintAuthority;
+      if (!mintAuthorityOnChain) {
+        throw new Error("Mint authority has been revoked; cannot mint additional supply");
+      }
+      if (!mintAuthoritySigner.publicKey.equals(mintAuthorityOnChain)) {
+        throw new Error(
+          `Mint authority mismatch: on-chain authority is ${mintAuthorityOnChain.toBase58()} but signer is ${mintAuthoritySigner.publicKey.toBase58()}`,
+        );
+      }
+    }
 
     if (remainingToMint < 0n) {
       console.warn(

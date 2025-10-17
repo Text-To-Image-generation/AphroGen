@@ -1,0 +1,27 @@
+# Node and TypeScript artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Solana artifacts
+target/
+
+# IDE files
+.DS_Store
+.idea/
+.vscode/
